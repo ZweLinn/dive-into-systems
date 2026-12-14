@@ -56,3 +56,60 @@ Thus, changing an element of the array in the function also changes the element�
 
 
 ## Pointer and Structs
+Just like C types, can declare variable as a pointer for structs.
+
+
+    struct studentT s; // on the stack
+    struct studentT *sptr;
+
+                     STACK                                 HEAP
+          ┌──────────────────────────┐          ┌──────────────────────┐
+    main: │       ┌───────────────┐  │          │  ┌────────────────┐  │
+          │ sptr: │ addr in heap ─┼──┼──────────┼─►│     "Lars"     │  │
+          │       └───────────────┘  │          │  ├────────────────┤  │
+          │       ┌───────────────┐  │          │  │       19       │  │
+          │    s: │    "Freya"    │  │          │  ├────────────────┤  │
+          │       ├───────────────┤  │          │  │      3.5       │  │
+          │       │      18       │  │          │  ├────────────────┤  │
+          │       ├───────────────┤  │          │  │      2021      │  │
+          │       │      4.0      │  │          │  └────────────────┘  │
+          │       ├───────────────┤  │          └──────────────────────┘
+          │       │     2020      │  │
+          │       └───────────────┘  │
+          └──────────────────────────┘
+
+
+And can use the fields like this
+               |
+    (*sptr).age = 19; //dereferenced
+    sptr->age = 19; //short form
+
+    
+-[Pointer and structs](pointer_&_structs.c)
+
+
+## Pointer field in structs
+
+Structs can also be defined to have pointer types as field values.
+
+```
+struct personT{
+    char *name;
+    int age;
+};
+```
+
+
+               STACK                                        HEAP
+      ┌──────────────────────────┐          ┌───────────────────────────────────────────┐
+main: │     ┌──────────────┐     │          │  ┌───┬───┬───┬───┬───┬───┬───┬────┐       │
+      │ p1: │ addr in heap ┼─────┼──────────┼─►│ T │ h │ i │ h │ a │ k │ o │ \0 │       │
+      │     ├──────────────┤     │          │  └───┴───┴───┴───┴───┴───┴───┴────┘       │
+      │     │      22      │     │          │                                           │
+      │     └──────────────┘     │          │                                           │
+      │     ┌──────────────┐     │          │  ┌──────────────┐                         │
+      │ p2: │ addr in heap ┼─────┼──────────┼─►│ addr in heap ┼───┐                     │
+      │     └──────────────┘     │          │  ├──────────────┤   │  ┌───┬───┬───┬────┐ │
+      │                          │          │  │      19      │   └─►│ Z │ w │ e │ \0 │ │
+      └──────────────────────────┘          │  └──────────────┘      └───┴───┴───┴────┘ │
+                                            └───────────────────────────────────────────┘
