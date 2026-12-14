@@ -1,7 +1,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
 
 struct personT{
     char *name;
@@ -21,5 +20,9 @@ int main(void){
    p2->name = malloc(sizeof(char) * 4) ; //and name
 
    strcpy(p2->name,"Zwe"); // "Zwe " 3 + '\0'
+
+   free(p1.name);
+   free(p2->name);   // free the string first (inside first)
+   free(p2);         // free the structs seconed (outside later)
     return 0;
 }

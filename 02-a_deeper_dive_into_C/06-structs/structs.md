@@ -113,3 +113,9 @@ main: │     ┌──────────────┐     │          
       │                          │          │  │      19      │   └─►│ Z │ w │ e │ \0 │ │
       └──────────────────────────┘          │  └──────────────┘      └───┴───┴───┴────┘ │
                                             └───────────────────────────────────────────┘
+
+
+When free the memory, free inside first and free outside later
+   free(p1.name);    
+   free(p2->name);   // free the string first (inside first)
+   free(p2);         // free the structs seconed (outside later)
