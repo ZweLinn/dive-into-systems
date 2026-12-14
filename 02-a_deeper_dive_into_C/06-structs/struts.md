@@ -1,2 +1,0 @@
-# C struct Type
-
